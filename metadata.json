@@ -1,0 +1,6 @@
+{
+  "name": "OrbCal — 光球觸控行事曆",
+  "description": "具備流體能量光球、光點觸控板與魚眼透鏡縮放體驗的互動行事曆應用程式，支援動態配色切換、深淺模式與行程管理。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

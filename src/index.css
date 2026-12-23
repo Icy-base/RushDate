@@ -1,0 +1,419 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
+  --font-headline: "Space Grotesk", "Noto Sans TC", sans-serif;
+  --font-body: "Geist", "Noto Sans TC", sans-serif;
+  --font-label: "Geist", "Noto Sans TC", sans-serif;
+  --font-mono: "Geist Mono", "Noto Sans TC", monospace;
+
+  --color-orb-surface: var(--cm-surface);
+  --color-orb-surface-90: var(--cm-surface-90);
+  --color-orb-surface-lowest: var(--cm-surface-lowest);
+  --color-orb-surface-low: var(--cm-surface-low);
+  --color-orb-surface-low-40: var(--cm-surface-low-40);
+  --color-orb-surface-mid: var(--cm-surface-mid);
+  --color-orb-surface-high: var(--cm-surface-high);
+  --color-orb-surface-highest: var(--cm-surface-highest);
+  --color-orb-surface-variant: var(--cm-surface-variant);
+  --color-orb-on-surface: var(--cm-on-surface);
+  --color-orb-on-surface-variant: var(--cm-on-surface-variant);
+  --color-orb-outline: var(--cm-outline);
+  --color-orb-outline-variant: var(--cm-outline-variant);
+  --color-orb-primary: var(--cm-primary);
+  --color-orb-on-primary: var(--cm-on-primary);
+  --color-orb-primary-container: var(--cm-primary-container);
+  --color-orb-on-primary-container: var(--cm-on-primary-container);
+  --color-orb-secondary: var(--cm-secondary);
+  --color-orb-secondary-container: var(--cm-secondary-container);
+  --color-orb-on-secondary-container: var(--cm-on-secondary-container);
+  --color-orb-tertiary: var(--cm-tertiary);
+  --color-orb-on-tertiary: var(--cm-on-tertiary);
+  --color-orb-error: var(--cm-error);
+  --color-orb-error-container: var(--cm-error-container);
+  --color-orb-on-error-container: var(--cm-on-error-container);
+}
+
+/* Default OrbCal Light Palette (faithful to Stitch artifact tokens) */
+:root {
+  color-scheme: light;
+  --cm-surface: #FCF8FF;
+  --cm-surface-90: rgba(252, 248, 255, 0.9);
+  --cm-surface-lowest: #FFFFFF;
+  --cm-surface-low: #F7F1FF;
+  --cm-surface-low-40: rgba(247, 241, 255, 0.4);
+  --cm-surface-mid: #F1EBFF;
+  --cm-surface-high: #EBE5F9;
+  --cm-surface-highest: #E5E0F3;
+  --cm-surface-variant: #E5E4CB;
+  --cm-on-surface: #1C1A27;
+  --cm-on-surface-variant: #474836;
+  --cm-outline: #787864;
+  --cm-outline-variant: #C8C8B0;
+  --cm-primary: #5D6300;
+  --cm-on-primary: #FFFFFF;
+  --cm-primary-container: #CBD546;
+  --cm-on-primary-container: #353900;
+  --cm-secondary: #B90D1D;
+  --cm-secondary-container: #DD2F33;
+  --cm-on-secondary-container: #FFFBFF;
+  --cm-tertiary: #AA3431;
+  --cm-on-tertiary: #FFFFFF;
+  --cm-error: #BA1A1A;
+  --cm-error-container: #FFDAD6;
+  --cm-on-error-container: #93000A;
+}
+
+/* Default OrbCal Dark Palette (faithful to Stitch artifact dark tokens) */
+.dark {
+  color-scheme: dark;
+  --cm-surface: #13121F;
+  --cm-surface-90: rgba(19, 18, 31, 0.9);
+  --cm-surface-lowest: #0E0D19;
+  --cm-surface-low: #1C1A27;
+  --cm-surface-low-40: rgba(28, 26, 39, 0.45);
+  --cm-surface-mid: #201E2C;
+  --cm-surface-high: #2A2836;
+  --cm-surface-highest: #353342;
+  --cm-surface-variant: #3E3F30;
+  --cm-on-surface: #E5E0F3;
+  --cm-on-surface-variant: #C8C8B0;
+  --cm-outline: #92927C;
+  --cm-outline-variant: #474836;
+  --cm-primary: #E7F260;
+  --cm-on-primary: #2B2E00;
+  --cm-primary-container: #CBD546;
+  --cm-on-primary-container: #353900;
+  --cm-secondary: #FFB3AD;
+  --cm-secondary-container: #B10319;
+  --cm-on-secondary-container: #FFDAD6;
+  --cm-tertiary: #FFBCB6;
+  --cm-on-tertiary: #5C0E0C;
+  --cm-error: #FFB4AB;
+  --cm-error-container: #93000A;
+  --cm-on-error-container: #FFDAD6;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Geist", "Noto Sans TC", sans-serif;
+    background-color: var(--cm-surface);
+    color: var(--cm-on-surface);
+    overscroll-behavior: none;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--cm-primary) 28%, transparent);
+    color: var(--cm-on-surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--cm-primary) 65%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+.orb-energy-wrap {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;
+}
+
+.orb-energy-wrap.is-hidden-orb {
+  opacity: 0;
+  transform: scale(1.35);
+  pointer-events: none;
+}
+
+.orb-energy-wrap.is-flashing {
+  animation: orbFlashPulse 0.48s ease-in-out infinite alternate;
+}
+
+@keyframes orbFlashPulse {
+  0% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-energy-wrap.is-flashing {
+    animation: none;
+  }
+}
+
+.calendar-stage {
+  will-change: grid-template-columns, grid-template-rows;
+}
+
+.day-cell {
+  transition: box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease-out;
+  will-change: transform, filter, opacity;
+  overflow: hidden;
+}
+
+.day-cell.is-focused {
+  z-index: 30;
+  box-shadow: 0 24px 56px -12px rgba(24, 28, 27, 0.24);
+}
+
+.dark .day-cell.is-focused {
+  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.55);
+}
+
+.cell-normal-view {
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cell-detail-view {
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.energy-field-sheet {
+  transition: opacity 180ms ease-out;
+}
+
+/* Subtle custom scrollbars for agenda/editor panels */
+.orb-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--cm-outline) 35%, transparent) transparent;
+}
+.orb-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.orb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.orb-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--cm-outline) 35%, transparent);
+  border-radius: 9999px;
+}
+.orb-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--cm-outline) 55%, transparent);
+}
+
+/* Smooth GPU-composited month carousel transitions */
+@keyframes orbMonthEnterNext {
+  from {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0.25;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes orbMonthExitNext {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0.25;
+  }
+}
+
+@keyframes orbMonthEnterPrev {
+  from {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0.25;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes orbMonthExitPrev {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0.25;
+  }
+}
+
+/* Parallax blurred month watermark slide transitions */
+@keyframes orbWatermarkEnterNext {
+  from {
+    transform: translate3d(36%, 0, 0) scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: var(--watermark-opacity, 0.13);
+  }
+}
+
+@keyframes orbWatermarkExitNext {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: var(--watermark-opacity, 0.13);
+  }
+  to {
+    transform: translate3d(-36%, 0, 0) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes orbWatermarkEnterPrev {
+  from {
+    transform: translate3d(-36%, 0, 0) scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: var(--watermark-opacity, 0.13);
+  }
+}
+
+@keyframes orbWatermarkExitPrev {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: var(--watermark-opacity, 0.13);
+  }
+  to {
+    transform: translate3d(36%, 0, 0) scale(0.94);
+    opacity: 0;
+  }
+}
+
+.orb-month-enter-next {
+  animation: orbMonthEnterNext 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+.orb-month-exit-next {
+  animation: orbMonthExitNext 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+.orb-month-enter-prev {
+  animation: orbMonthEnterPrev 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+.orb-month-exit-prev {
+  animation: orbMonthExitPrev 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.orb-watermark-base {
+  --watermark-opacity: 0.22;
+  opacity: var(--watermark-opacity);
+  filter: blur(2.5px);
+}
+.dark .orb-watermark-base {
+  --watermark-opacity: 0.28;
+}
+
+.orb-watermark-enter-next {
+  animation: orbWatermarkEnterNext 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+.orb-watermark-exit-next {
+  animation: orbWatermarkExitNext 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+.orb-watermark-enter-prev {
+  animation: orbWatermarkEnterPrev 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+.orb-watermark-exit-prev {
+  animation: orbWatermarkExitPrev 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes orbPanelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.orb-panel-enter {
+  animation: orbPanelEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes orbToastEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.orb-toast-enter {
+  animation: orbToastEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes orbYearNumberFade {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--yr-offset, 0px), 0, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.orb-year-swap {
+  animation: orbYearNumberFade 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes orbRailFocusPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--cm-primary) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--cm-primary) 18%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--cm-primary) 0%, transparent);
+  }
+}
+
+.orb-rail-pulse {
+  animation: orbRailFocusPulse 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orb-anchor-slide {
+  transition: left 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-month-enter-next,
+  .orb-month-exit-next,
+  .orb-month-enter-prev,
+  .orb-month-exit-prev,
+  .orb-watermark-enter-next,
+  .orb-watermark-exit-next,
+  .orb-watermark-enter-prev,
+  .orb-watermark-exit-prev,
+  .orb-panel-enter,
+  .orb-toast-enter,
+  .orb-year-swap,
+  .orb-rail-pulse {
+    animation: none !important;
+  }
+  .orb-anchor-slide {
+    transition: opacity 180ms ease-out !important;
+  }
+}

@@ -1,0 +1,1362 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrbCal — 光球觸控行事曆</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="221a8d1eb11ba6b5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'touchpad-bg': '#13121F',
+        'touchpad-dot': '#2A2836',
+        'touchpad-glow': '#CBD546',
+        'orb-core': '#DD2F33',
+        'light-primary': '#5D6300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CBD546',
+        'light-on-primary-container': '#555B00',
+        'light-secondary': '#B90D1D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DD2F33',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#AA3431',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFBCB6',
+        'light-on-tertiary-container': '#9F2C2A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1C1A27',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DCD7EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1EBFF',
+        'light-surface-container-high': '#EBE5F9',
+        'light-surface-container-highest': '#E5E0F3',
+        'light-on-surface': '#1C1A27',
+        'light-surface-variant': '#E5E4CB',
+        'light-on-surface-variant': '#474836',
+        'light-outline': '#787864',
+        'light-outline-variant': '#C8C8B0',
+        'light-inverse-surface': '#312F3D',
+        'light-inverse-on-surface': '#F4EEFF',
+        'light-inverse-primary': '#C5CF40',
+        'dark-primary': '#E7F260',
+        'dark-on-primary': '#303300',
+        'dark-primary-container': '#CBD546',
+        'dark-on-primary-container': '#555B00',
+        'dark-secondary': '#FFB3AD',
+        'dark-on-secondary': '#68000A',
+        'dark-secondary-container': '#B10319',
+        'dark-on-secondary-container': '#FFBDB7',
+        'dark-tertiary': '#FFE2DF',
+        'dark-on-tertiary': '#680008',
+        'dark-tertiary-container': '#FFBCB6',
+        'dark-on-tertiary-container': '#9F2C2A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13121F',
+        'dark-on-background': '#E5E0F3',
+        'dark-surface': '#13121F',
+        'dark-surface-dim': '#13121F',
+        'dark-surface-bright': '#3A3746',
+        'dark-surface-container-lowest': '#0E0D19',
+        'dark-surface-container-low': '#1C1A27',
+        'dark-surface-container': '#201E2C',
+        'dark-surface-container-high': '#2A2836',
+        'dark-surface-container-highest': '#353342',
+        'dark-on-surface': '#E5E0F3',
+        'dark-surface-variant': '#474836',
+        'dark-on-surface-variant': '#C8C8B0',
+        'dark-outline': '#92927C',
+        'dark-outline-variant': '#474836',
+        'dark-inverse-surface': '#E5E0F3',
+        'dark-inverse-on-surface': '#312F3D',
+        'dark-inverse-primary': '#5D6300',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '260ms',
+        'countdown-window': '2000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'countdown-window': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'countdown-window': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: "Geist", "Noto Sans TC", sans-serif;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .orb-energy-wrap {
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;
+    }
+    .orb-energy-wrap.is-hidden-orb {
+      opacity: 0;
+      transform: scale(1.35);
+      pointer-events: none;
+    }
+    .orb-energy-wrap.is-flashing {
+      animation: orbFlashPulse 0.48s ease-in-out infinite alternate;
+    }
+    @keyframes orbFlashPulse {
+      0% {
+        transform: scale(0.92);
+        filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.55));
+      }
+      100% {
+        transform: scale(1.18);
+        filter: drop-shadow(0 0 28px rgba(192, 132, 252, 0.9));
+      }
+    }
+    .calendar-stage {
+      will-change: grid-template-columns, grid-template-rows;
+    }
+    .day-cell {
+      transition: box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease-out;
+      will-change: transform, filter, opacity;
+      overflow: hidden;
+    }
+    .day-cell.is-focused {
+      z-index: 30;
+      box-shadow: 0 24px 56px -12px rgba(24, 28, 27, 0.24);
+    }
+    .cell-normal-view {
+      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cell-detail-view {
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .energy-field-sheet {
+      transition: opacity 180ms ease-out;
+    }
+    :root[data-custom-palette="true"] body,
+    :root[data-custom-palette="true"] .bg-light-surface { background-color: var(--cm-surface) !important; }
+    :root[data-custom-palette="true"] .bg-light-surface\/90 { background-color: var(--cm-surface-90) !important; }
+    :root[data-custom-palette="true"] .bg-light-surface-container-lowest { background-color: var(--cm-surface-lowest) !important; }
+    :root[data-custom-palette="true"] .bg-light-surface-container-low { background-color: var(--cm-surface-low) !important; }
+    :root[data-custom-palette="true"] .bg-light-surface-container-low\/40 { background-color: var(--cm-surface-low-40) !important; }
+    :root[data-custom-palette="true"] .bg-light-surface-container { background-color: var(--cm-surface-mid) !important; }
+    :root[data-custom-palette="true"] .bg-light-surface-container-high { background-color: var(--cm-surface-high) !important; }
+    :root[data-custom-palette="true"] .bg-light-surface-variant { background-color: var(--cm-surface-variant) !important; }
+    :root[data-custom-palette="true"] .bg-light-primary { background-color: var(--cm-primary) !important; }
+    :root[data-custom-palette="true"] .bg-light-secondary { background-color: var(--cm-secondary) !important; }
+    :root[data-custom-palette="true"] .bg-light-secondary-container { background-color: var(--cm-secondary-container) !important; }
+    :root[data-custom-palette="true"] .bg-light-tertiary { background-color: var(--cm-tertiary) !important; }
+    :root[data-custom-palette="true"] .text-light-on-surface { color: var(--cm-on-surface) !important; }
+    :root[data-custom-palette="true"] .text-light-on-surface-variant { color: var(--cm-on-surface-variant) !important; }
+    :root[data-custom-palette="true"] .text-light-primary { color: var(--cm-primary) !important; }
+    :root[data-custom-palette="true"] .text-light-on-primary { color: var(--cm-on-primary) !important; }
+    :root[data-custom-palette="true"] .text-light-on-secondary-container { color: var(--cm-on-secondary-container) !important; }
+    :root[data-custom-palette="true"] .text-light-tertiary { color: var(--cm-tertiary) !important; }
+    :root[data-custom-palette="true"] .text-light-outline { color: var(--cm-outline) !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col relative overflow-hidden">
+
+    <!-- Compact Header with Calendar Source Switcher -->
+    <header class="relative z-40 bg-light-surface/90 backdrop-blur-md px-page-margin pt-gutter-lg pb-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-xs">
+        <div class="flex items-baseline gap-gutter-sm min-w-0">
+          <h1 id="monthTitle" class="font-headline text-headline-lg text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="headline-lg">
+            2026年 12月
+          </h1>
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">第 52 週</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <!-- COMPONENT: button-icon -->
+          <button id="prevMonthBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="上個月" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high active:scale-95">
+            <span class="material-symbols-outlined text-title-md">chevron_left</span>
+          </button>
+          <!-- COMPONENT: button-icon -->
+          <button id="nextMonthBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="下個月" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high active:scale-95">
+            <span class="material-symbols-outlined text-title-md">chevron_right</span>
+          </button>
+          <!-- COMPONENT: button-icon -->
+          <button id="paletteShuffleBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="隨機配色" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface transition-all duration-state-change hover:bg-light-surface-container-high active:scale-95">
+            <span id="paletteShuffleIcon" class="material-symbols-outlined text-title-md transition-transform duration-300">palette</span>
+          </button>
+          <!-- COMPONENT: button-icon -->
+          <a href="../sync-settings/SyncSettings.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="同步與設定" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high active:scale-95">
+            <span class="material-symbols-outlined text-title-md">tune</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Source Switcher & Today Jump -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs flex-wrap">
+          <!-- COMPONENT: chip-with-icon -->
+          <button id="syncModeBtn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change hover:opacity-90">
+            <span id="syncIcon" class="material-symbols-outlined text-body-sm" aria-hidden="true">sync</span>
+            <span id="syncLabel" data-design-text-token="label-sm">Google 已同步</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button id="todayBtn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-high">
+            <span data-design-text-token="label-sm">回到今天</span>
+          </button>
+        </div>
+
+        <a id="quickEditLink" href="../day-editor/DayEventEditor.html?day=23" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit_calendar</span>
+          <span data-design-text-token="label-sm">編輯今日</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Weekday Header -->
+    <div class="relative z-30 bg-light-surface px-gutter-sm py-gutter-xs grid grid-cols-7 text-center">
+      <span class="font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">日</span>
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">一</span>
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">二</span>
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">三</span>
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">四</span>
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">五</span>
+      <span class="font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">六</span>
+    </div>
+
+    <!-- Main Calendar Viewport -->
+    <main id="calendarViewport" class="relative flex-1 px-gutter-sm pb-28 overflow-hidden flex flex-col">
+      <!-- Fisheye Lens Calendar Grid -->
+      <div id="calendarStage" class="calendar-stage relative z-20 grid gap-gutter-xs flex-1" style="grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(76px, 1fr));">
+        <!-- Populated by script -->
+      </div>
+    </main>
+
+    <!-- Transparent Formless Flowing Energy Touchpad (Zero background, incarnation of the orb) -->
+    <section id="touchpadSheet" aria-label="光點能量觸控區" class="energy-field-sheet fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] h-80 bg-transparent z-40 opacity-0 pointer-events-none overflow-hidden">
+      <canvas id="dotMatrixCanvas" class="w-full h-full block touch-none bg-transparent"></canvas>
+    </section>
+
+    <!-- Floating Bottom-Center Dynamic Energy Orb (No solid outline, flashes when clickable) -->
+    <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 flex items-center justify-center pointer-events-none">
+      <div id="orbEnergyWrap" class="orb-energy-wrap relative w-24 h-24 flex items-center justify-center pointer-events-auto">
+        <button id="glowOrb" type="button" aria-label="能量光球" class="w-24 h-24 rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing touch-none focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary bg-transparent">
+          <canvas id="orbCanvas" class="w-24 h-24 block pointer-events-none"></canvas>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const WEEKDAYS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      const EVENTS_BY_DAY = {
+        2: [
+          { time: '10:00', endTime: '11:00', title: '設計系統對齊', source: 'google', color: 'secondary', place: 'Google Meet', note: '確認色彩與字級規範' }
+        ],
+        5: [
+          { time: '11:30', endTime: '13:00', title: '週末早午餐', source: 'local', color: 'primary', place: '好初早餐', note: '已訂位 2 人' },
+          { time: '16:00', endTime: '18:00', title: '攝影展參觀', source: 'local', color: 'tertiary', place: '北美館', note: '攜帶數位票券' }
+        ],
+        9: [
+          { time: '09:30', endTime: '10:45', title: 'Sprint 規劃會議', source: 'google', color: 'secondary', place: '3F 會議室', note: '分配本週開發點數' },
+          { time: '15:00', endTime: '16:00', title: '客戶原型演示', source: 'google', color: 'tertiary', place: '線上會議', note: '展示互動流程' }
+        ],
+        12: [
+          { time: '19:00', endTime: '21:00', title: '羽球社團活動', source: 'local', color: 'primary', place: '大安運動中心', note: 'B 場地 · 帶球拍' }
+        ],
+        15: [
+          { time: '10:00', endTime: '11:00', title: '前端效能檢視', source: 'google', color: 'secondary', place: 'Google Meet', note: '檢視動畫幀率' },
+          { time: '14:00', endTime: '15:30', title: 'Q4 產品路線檢討', source: 'google', color: 'tertiary', place: 'Google Meet', note: '對齊下季目標' },
+          { time: '18:00', endTime: '19:30', title: '健身房重訓', source: 'local', color: 'primary', place: '信義館', note: '胸背訓練日' }
+        ],
+        18: [
+          { time: '09:00', endTime: '09:30', title: '每日站立會議', source: 'google', color: 'secondary', place: 'Google Meet', note: '同步昨日進度' },
+          { time: '10:30', endTime: '12:00', title: '手勢互動測試', source: 'google', color: 'tertiary', place: 'UX Lab', note: '受測者 3 位' },
+          { time: '13:30', endTime: '14:30', title: '技術架構討論', source: 'google', color: 'secondary', place: '402 室', note: '同步 API 規格' },
+          { time: '16:30', endTime: '17:15', title: '設計稿交付確認', source: 'google', color: 'primary', place: 'Slack Huddle', note: '確認最終切圖' },
+          { time: '20:00', endTime: '22:00', title: '朋友生日聚餐', source: 'local', color: 'tertiary', place: '東區餐酒館', note: '記得帶禮物' }
+        ],
+        22: [
+          { time: '10:00', endTime: '11:30', title: '冬至家庭聚會採買', source: 'local', color: 'primary', place: '微風超市', note: '湯圓與火鍋料' },
+          { time: '15:30', endTime: '16:30', title: '設計規範終審', source: 'google', color: 'secondary', place: 'Google Meet', note: '定案元件樣式' }
+        ],
+        23: [
+          { time: '09:30', endTime: '10:30', title: '產品週會與排程', source: 'google', color: 'secondary', place: 'Google Meet', note: '確認本週上線項目' },
+          { time: '11:30', endTime: '12:30', title: '動態光球原型調校', source: 'google', color: 'primary', place: '設計工作室', note: '調整能量擴散手感' },
+          { time: '14:00', endTime: '15:30', title: '光球觸控互動評審', source: 'google', color: 'tertiary', place: '設計工作室', note: '團隊實際操作測試' },
+          { time: '18:30', endTime: '19:30', title: '牙醫定期檢查', source: 'local', color: 'primary', place: '忠孝東路四段', note: '攜帶健保卡' }
+        ],
+        24: [
+          { time: '12:00', endTime: '13:30', title: '部門聖誕交換禮物', source: 'google', color: 'tertiary', place: '中庭交誼廳', note: '預算 500 元內' },
+          { time: '19:30', endTime: '21:30', title: '平安夜音樂會', source: 'local', color: 'primary', place: '國家音樂廳', note: '提前 20 分鐘入場' }
+        ],
+        25: [
+          { time: '11:00', endTime: '13:00', title: '聖誕早午餐約會', source: 'local', color: 'tertiary', place: '民生社區', note: '窗邊座位' }
+        ],
+        28: [
+          { time: '09:00', endTime: '10:30', title: '年度目標回顧', source: 'google', color: 'secondary', place: 'Google Meet', note: '整理年度亮點' },
+          { time: '16:00', endTime: '17:00', title: '伺服器維護檢查', source: 'google', color: 'primary', place: '雲端機房', note: '例行備份驗證' }
+        ],
+        31: [
+          { time: '15:00', endTime: '16:00', title: '年終封關確認', source: 'google', color: 'secondary', place: 'Google Meet', note: '確認假期值班表' },
+          { time: '19:00', endTime: '20:45', title: '跨年晚餐', source: 'local', color: 'tertiary', place: '信義區', note: '訂位代號 #8821' },
+          { time: '21:00', endTime: '00:30', title: '跨年煙火聚會', source: 'local', color: 'primary', place: '象山觀景台', note: '帶保暖外套與熱飲' }
+        ]
+      };
+
+      const COLOR_MAP = {
+        primary: 'bg-light-primary',
+        secondary: 'bg-light-secondary',
+        tertiary: 'bg-light-tertiary'
+      };
+
+      // Deterministic pseudo-random generator for organic hand-stuck dot positions
+      function seededRand(seed) {
+        const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+        return x - Math.floor(x);
+      }
+
+      // Dec 2026: 1st is Tuesday (index 2). Day d sits at slot (d + 1), col = slot % 7, row = Math.floor(slot / 7)
+      function dayToGrid(day) {
+        const slot = day + 1;
+        return { col: slot % 7, row: Math.floor(slot / 7) };
+      }
+
+      function gridToDay(col, row) {
+        const c = Math.max(0, Math.min(6, Math.round(col)));
+        const r = Math.max(0, Math.min(4, Math.round(row)));
+        const d = r * 7 + c - 1;
+        return Math.max(1, Math.min(31, d));
+      }
+
+      let activeCalendars = { primary: true, secondary: true, tertiary: true };
+      let googleSyncEnabled = true;
+
+      try {
+        const storedEvents = localStorage.getItem('orbcal_events_v1');
+        if (storedEvents) {
+          const parsedEvents = JSON.parse(storedEvents);
+          Object.keys(parsedEvents).forEach((k) => {
+            EVENTS_BY_DAY[k] = parsedEvents[k];
+          });
+        } else {
+          localStorage.setItem('orbcal_events_v1', JSON.stringify(EVENTS_BY_DAY));
+        }
+        const storedSettings = localStorage.getItem('orbcal_settings_v1');
+        if (storedSettings) {
+          const s = JSON.parse(storedSettings);
+          if (s.syncMode) googleSyncEnabled = s.syncMode === 'google';
+          if (s.calendars) activeCalendars = { ...activeCalendars, ...s.calendars };
+        }
+      } catch (e) {}
+
+      // --- Colormind-style 5-color Random Palette Engine (UI + Orb + Touchpad) ---
+      let activeOrbPalette = {
+        rgb1: [125, 211, 252],
+        rgb2: [59, 130, 246],
+        rgb3: [192, 132, 252],
+        rgbIce: [224, 252, 255],
+        hueStart: 190,
+        hueSpan: 85
+      };
+
+      const PALETTE_PRESETS = [
+        // [surface, primary, secondary, tertiary, onSurface]
+        ['#F7F9FB', '#2563EB', '#0EA5E9', '#8B5CF6', '#0F172A'], // Nordic Sky
+        ['#FDF8F6', '#C2410C', '#E11D48', '#D97706', '#291D1A'], // Terracotta Editorial
+        ['#F5FAF7', '#059669', '#0D9488', '#84CC16', '#10241C'], // Matcha Botanical
+        ['#FAF7FF', '#7C3AED', '#DB2777', '#6366F1', '#1E1633'], // Lavender Dusk
+        ['#FFF9F5', '#0284C7', '#F97316', '#EC4899', '#17202A'], // Coastal Coral
+        ['#F8F9FA', '#4F46E5', '#10B981', '#F59E0B', '#111827'], // Bauhaus Studio
+        ['#FCF8F2', '#B45309', '#991B1B', '#047857', '#241B14'], // Kyoto Autumn
+        ['#F4F7FB', '#0F766E', '#3B82F6', '#A855F7', '#0D1B2A']  // Glacier Prism
+      ];
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function rgbToHsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0, s = 0, l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+            case g: h = (b - r) / d + 2; break;
+            case b: h = (r - g) / d + 4; break;
+          }
+          h /= 6;
+        }
+        return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+      }
+
+      function hslToHex(h, s, l) {
+        h = ((h % 360) + 360) % 360;
+        s = Math.max(0, Math.min(100, s)) / 100;
+        l = Math.max(0, Math.min(100, l)) / 100;
+        const a = s * Math.min(l, 1 - l);
+        const f = (n) => {
+          const k = (n + h / 30) % 12;
+          const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+          return Math.round(255 * color).toString(16).padStart(2, '0');
+        };
+        return `#${f(0)}${f(8)}${f(4)}`;
+      }
+
+      function mixHex(hexA, hexB, t) {
+        const [r1, g1, b1] = hexToRgb(hexA);
+        const [r2, g2, b2] = hexToRgb(hexB);
+        const r = Math.round(r1 + (r2 - r1) * t);
+        const g = Math.round(g1 + (g2 - g1) * t);
+        const b = Math.round(b1 + (b2 - b1) * t);
+        return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+      }
+
+      function relLum(hex) {
+        const [r, g, b] = hexToRgb(hex).map((v) => {
+          v /= 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+
+      function contrastText(bgHex) {
+        return relLum(bgHex) > 0.34 ? '#15151E' : '#FFFFFF';
+      }
+
+      function generateHarmoniousPalette() {
+        const baseHue = Math.floor(Math.random() * 360);
+        const scheme = Math.floor(Math.random() * 3); // 0: analogous, 1: split-comp, 2: triadic-soft
+        const h1 = baseHue;
+        const h2 = scheme === 0 ? (baseHue + 34) % 360 : scheme === 1 ? (baseHue + 150) % 360 : (baseHue + 110) % 360;
+        const h3 = scheme === 0 ? (baseHue + 68) % 360 : scheme === 1 ? (baseHue + 205) % 360 : (baseHue + 230) % 360;
+
+        const surface = hslToHex(h1, 28, 97);
+        const primary = hslToHex(h1, 74, 42);
+        const secondary = hslToHex(h2, 78, 46);
+        const tertiary = hslToHex(h3, 72, 50);
+        const onSurface = hslToHex(h1, 28, 13);
+        return [surface, primary, secondary, tertiary, onSurface];
+      }
+
+      function applyColormindPalette(fiveColors, persist = true) {
+        const [surface, primary, secondary, tertiary, onSurface] = fiveColors;
+        const root = document.documentElement;
+        root.setAttribute('data-custom-palette', 'true');
+
+        const [sr, sg, sb] = hexToRgb(surface);
+        const surfaceLowest = mixHex(surface, '#FFFFFF', 0.78);
+        const surfaceLow = mixHex(surface, primary, 0.055);
+        const [lr, lg, lb] = hexToRgb(surfaceLow);
+        const surfaceMid = mixHex(surface, primary, 0.095);
+        const surfaceHigh = mixHex(surface, primary, 0.145);
+        const surfaceVariant = mixHex(surface, secondary, 0.12);
+        const onSurfaceVariant = mixHex(onSurface, surface, 0.34);
+        const outline = mixHex(onSurface, surface, 0.55);
+
+        root.style.setProperty('--cm-surface', surface);
+        root.style.setProperty('--cm-surface-90', `rgba(${sr}, ${sg}, ${sb}, 0.90)`);
+        root.style.setProperty('--cm-surface-lowest', surfaceLowest);
+        root.style.setProperty('--cm-surface-low', surfaceLow);
+        root.style.setProperty('--cm-surface-low-40', `rgba(${lr}, ${lg}, ${lb}, 0.40)`);
+        root.style.setProperty('--cm-surface-mid', surfaceMid);
+        root.style.setProperty('--cm-surface-high', surfaceHigh);
+        root.style.setProperty('--cm-surface-variant', surfaceVariant);
+        root.style.setProperty('--cm-on-surface', onSurface);
+        root.style.setProperty('--cm-on-surface-variant', onSurfaceVariant);
+        root.style.setProperty('--cm-outline', outline);
+        root.style.setProperty('--cm-primary', primary);
+        root.style.setProperty('--cm-on-primary', contrastText(primary));
+        root.style.setProperty('--cm-secondary', secondary);
+        root.style.setProperty('--cm-secondary-container', secondary);
+        root.style.setProperty('--cm-on-secondary-container', contrastText(secondary));
+        root.style.setProperty('--cm-tertiary', tertiary);
+
+        // Derive luminous 3-hue plasma colors for the orb & dot-matrix touchpad directly from the palette
+        const [h1, s1] = rgbToHsl(...hexToRgb(primary));
+        const [h2, s2] = rgbToHsl(...hexToRgb(secondary));
+        const [h3, s3] = rgbToHsl(...hexToRgb(tertiary));
+
+        const lum1 = hslToHex(h1, Math.min(94, Math.max(70, s1)), 66);
+        const lum2 = hslToHex(h2, Math.min(94, Math.max(70, s2)), 62);
+        const lum3 = hslToHex(h3, Math.min(94, Math.max(70, s3)), 68);
+        const ice = hslToHex(h1, Math.min(90, Math.max(60, s1)), 88);
+
+        const hueDelta = ((h3 - h1 + 540) % 360) - 180;
+        activeOrbPalette = {
+          rgb1: hexToRgb(lum1),
+          rgb2: hexToRgb(lum2),
+          rgb3: hexToRgb(lum3),
+          rgbIce: hexToRgb(ice),
+          hueStart: h1,
+          hueSpan: Math.max(-110, Math.min(110, hueDelta || 65))
+        };
+
+        if (persist) {
+          try {
+            localStorage.setItem('orbcal_palette_v1', JSON.stringify(fiveColors));
+          } catch (e) {}
+        }
+      }
+
+      try {
+        const savedPalette = localStorage.getItem('orbcal_palette_v1');
+        if (savedPalette) {
+          const parsed = JSON.parse(savedPalette);
+          if (Array.isArray(parsed) && parsed.length === 5) {
+            applyColormindPalette(parsed, false);
+          }
+        }
+      } catch (e) {}
+
+      let focusedDay = 23;
+      let targetLensCol = 3; // Day 23 is col 3, row 3
+      let targetLensRow = 3;
+      let currentLensCol = 3;
+      let currentLensRow = 3;
+      let lensStrength = 0; // 0 = normal 7x5 grid, 1 = 4:5 fisheye lens
+      let lensTargetStrength = 0;
+      let isHoldingOrb = false;
+      let inTwoSecWindow = false;
+      let windowTimeout = null;
+      let startPointerX = 0;
+      let startPointerY = 0;
+      let baseLensCol = 3;
+      let baseLensRow = 3;
+      let pointerPadX = 0.5;
+      let pointerPadY = 0.72;
+
+      // Energy expansion morph state (0 = clustered in orb, 1 = expanded into touchpad dot matrix)
+      let morphProgress = 0;
+      let morphTarget = 0;
+      let isTouchpadVisible = false;
+
+      const calendarStage = document.getElementById('calendarStage');
+      const touchpadSheet = document.getElementById('touchpadSheet');
+      const dotCanvas = document.getElementById('dotMatrixCanvas');
+      const orbCanvas = document.getElementById('orbCanvas');
+      const orbEnergyWrap = document.getElementById('orbEnergyWrap');
+      const glowOrb = document.getElementById('glowOrb');
+      const syncModeBtn = document.getElementById('syncModeBtn');
+      const syncLabel = document.getElementById('syncLabel');
+      const syncIcon = document.getElementById('syncIcon');
+      const todayBtn = document.getElementById('todayBtn');
+      const quickEditLink = document.getElementById('quickEditLink');
+
+      const dayCellsByDay = new Map();
+      const allCells = [];
+
+      function getEventsForDay(day) {
+        const list = EVENTS_BY_DAY[day] || [];
+        return googleSyncEnabled ? list : list.filter(ev => ev.source === 'local');
+      }
+
+      function populateCellContent(cell, day) {
+        const isToday = day === 23;
+        const events = getEventsForDay(day);
+        const dateObj = new Date(2026, 11, day);
+        const weekday = WEEKDAYS[dateObj.getDay()];
+
+        const normalView = cell.querySelector('.cell-normal-view');
+        const detailView = cell.querySelector('.cell-detail-view');
+
+        // Normal view: day number + hand-scattered colored dots
+        normalView.innerHTML = '';
+        const num = document.createElement('span');
+        num.dataset.designTextToken = 'mono-sm';
+        num.className = isToday
+          ? 'inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums shrink-0'
+          : 'font-mono text-mono-sm text-light-on-surface tabular-nums pt-0.5 shrink-0';
+        num.textContent = String(day);
+        normalView.appendChild(num);
+
+        const dotField = document.createElement('div');
+        dotField.className = 'relative w-full flex-1 mt-0.5';
+        events.forEach((ev, idx) => {
+          const r1 = seededRand(day * 37 + idx * 13 + 1);
+          const r2 = seededRand(day * 53 + idx * 29 + 2);
+          const r3 = seededRand(day * 71 + idx * 19 + 3);
+
+          const leftPct = 16 + r1 * 64;
+          const topPct = 14 + r2 * 64;
+          const sizePx = events.length >= 4 ? (6 + Math.round(r3 * 2)) : (7 + Math.round(r3 * 2));
+
+          const dot = document.createElement('span');
+          dot.className = `absolute rounded-full ${COLOR_MAP[ev.color] || 'bg-light-primary'}`;
+          dot.style.left = `${leftPct.toFixed(1)}%`;
+          dot.style.top = `${topPct.toFixed(1)}%`;
+          dot.style.width = `${sizePx}px`;
+          dot.style.height = `${sizePx}px`;
+          dot.style.transform = `translate(-50%, -50%) scale(${(0.9 + r3 * 0.22).toFixed(2)})`;
+          dot.style.opacity = (0.86 + r1 * 0.14).toFixed(2);
+          dotField.appendChild(dot);
+        });
+        normalView.appendChild(dotField);
+
+        // Detail view: giant 15% opacity date watermark behind full-bleed event cards
+        detailView.innerHTML = '';
+
+        const watermark = document.createElement('div');
+        watermark.setAttribute('aria-hidden', 'true');
+        watermark.className = 'pointer-events-none select-none absolute inset-0 flex items-center justify-center font-headline font-bold tabular-nums text-light-primary';
+        watermark.style.fontSize = '168px';
+        watermark.style.lineHeight = '1';
+        watermark.style.opacity = '0.15';
+        watermark.textContent = String(day);
+        detailView.appendChild(watermark);
+
+        const topMeta = document.createElement('div');
+        topMeta.className = 'relative z-10 flex items-center justify-between gap-gutter-xs shrink-0 px-0.5';
+        topMeta.innerHTML = `
+          <span class="font-headline text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">12月 ${day}日 ${weekday}</span>
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">${events.length} 項行程</span>
+        `;
+        detailView.appendChild(topMeta);
+
+        const listWrap = document.createElement('div');
+        listWrap.className = 'relative z-10 flex-1 flex flex-col gap-gutter-xs overflow-hidden justify-stretch';
+        if (events.length === 0) {
+          const emptyMsg = document.createElement('div');
+          emptyMsg.className = 'flex-1 flex flex-col items-center justify-center gap-gutter-xs py-gutter-md text-center';
+          emptyMsg.innerHTML = `
+            <span class="material-symbols-outlined text-headline-md text-light-outline" aria-hidden="true">event_available</span>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">本日尚無行程</p>
+          `;
+          listWrap.appendChild(emptyMsg);
+        } else {
+          const isCompact = events.length >= 4;
+          events.forEach(ev => {
+            const card = document.createElement('div');
+            card.className = `flex-1 flex items-center gap-gutter-sm px-gutter-sm ${isCompact ? 'py-1' : 'py-gutter-xs'} rounded-md bg-light-surface-container-low/80 backdrop-blur-[2px] min-h-0`;
+
+            const bar = document.createElement('span');
+            bar.className = `w-1 self-stretch rounded-full shrink-0 ${COLOR_MAP[ev.color] || 'bg-light-primary'}`;
+
+            const info = document.createElement('div');
+            info.className = 'flex-1 min-w-0 flex flex-col justify-center gap-0.5';
+
+            const topRow = document.createElement('div');
+            topRow.className = 'flex items-center justify-between gap-gutter-xs';
+
+            const titleEl = document.createElement('span');
+            titleEl.className = 'font-body text-body-md font-semibold text-light-on-surface truncate';
+            titleEl.textContent = ev.title;
+
+            const badge = document.createElement('span');
+            badge.className = ev.source === 'google'
+              ? 'px-1.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0'
+              : 'px-1.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm shrink-0';
+            badge.textContent = ev.source === 'google' ? 'Google' : '本機';
+
+            topRow.appendChild(titleEl);
+            topRow.appendChild(badge);
+
+            const metaRow = document.createElement('div');
+            metaRow.className = 'flex items-center gap-gutter-sm text-light-on-surface-variant min-w-0';
+
+            const timeEl = document.createElement('span');
+            timeEl.className = 'font-mono text-mono-sm text-light-primary tabular-nums shrink-0';
+            timeEl.textContent = ev.endTime ? `${ev.time}–${ev.endTime}` : ev.time;
+
+            const placeEl = document.createElement('span');
+            placeEl.className = 'font-body text-body-sm text-light-on-surface-variant truncate';
+            placeEl.textContent = ev.place ? `· ${ev.place}` : '';
+
+            metaRow.appendChild(timeEl);
+            if (ev.place) metaRow.appendChild(placeEl);
+
+            info.appendChild(topRow);
+            info.appendChild(metaRow);
+
+            if (!isCompact && ev.note) {
+              const noteEl = document.createElement('span');
+              noteEl.className = 'font-body text-body-sm text-light-outline truncate';
+              noteEl.textContent = ev.note;
+              info.appendChild(noteEl);
+            }
+
+            card.appendChild(bar);
+            card.appendChild(info);
+            listWrap.appendChild(card);
+          });
+        }
+        detailView.appendChild(listWrap);
+      }
+
+      // Build the 35-cell DOM grid ONCE so transitions never reset or teleport
+      function buildCalendarGrid() {
+        calendarStage.innerHTML = '';
+        dayCellsByDay.clear();
+        allCells.length = 0;
+
+        for (let slot = 0; slot < 35; slot++) {
+          const col = slot % 7;
+          const row = Math.floor(slot / 7);
+          const day = slot - 1;
+
+          if (day < 1 || day > 31) {
+            const empty = document.createElement('div');
+            empty.dataset.col = String(col);
+            empty.dataset.row = String(row);
+            empty.className = 'day-cell rounded-md bg-light-surface-container-low/40';
+            calendarStage.appendChild(empty);
+            allCells.push(empty);
+            continue;
+          }
+
+          const isToday = day === 23;
+          const cell = document.createElement('div');
+          cell.dataset.day = String(day);
+          cell.dataset.col = String(col);
+          cell.dataset.row = String(row);
+          cell.className = [
+            'day-cell rounded-md cursor-pointer relative',
+            isToday
+              ? 'bg-light-surface-container-lowest'
+              : 'bg-light-surface-container-low hover:bg-light-surface-container'
+          ].join(' ');
+
+          const normalView = document.createElement('div');
+          normalView.className = 'cell-normal-view absolute inset-0 p-gutter-xs flex flex-col items-center opacity-100 scale-100';
+
+          const detailView = document.createElement('div');
+          detailView.className = 'cell-detail-view absolute inset-0 p-gutter-sm flex flex-col gap-gutter-xs opacity-0 scale-95 pointer-events-none';
+
+          cell.appendChild(normalView);
+          cell.appendChild(detailView);
+          populateCellContent(cell, day);
+
+          cell.addEventListener('click', () => {
+            focusedDay = day;
+            const g = dayToGrid(day);
+            targetLensCol = g.col;
+            targetLensRow = g.row;
+            quickEditLink.href = '../day-editor/DayEventEditor.html?day=' + day;
+            syncCalendarFocus();
+          });
+
+          calendarStage.appendChild(cell);
+          dayCellsByDay.set(day, cell);
+          allCells.push(cell);
+        }
+      }
+
+      function refreshCalendarData() {
+        dayCellsByDay.forEach((cell, day) => populateCellContent(cell, day));
+      }
+
+      // Smoothly crossfade normal vs detail view in-place without rebuilding DOM
+      function syncCalendarFocus() {
+        const showDetail = lensTargetStrength > 0.5 || lensStrength > 0.35;
+        dayCellsByDay.forEach((cell, day) => {
+          const isToday = day === 23;
+          const isFocused = showDetail && day === focusedDay;
+          const normalView = cell.querySelector('.cell-normal-view');
+          const detailView = cell.querySelector('.cell-detail-view');
+
+          if (isFocused) {
+            cell.classList.add('is-focused', 'bg-light-surface-container-lowest', 'rounded-lg');
+            cell.classList.remove('bg-light-surface-container-low', 'rounded-md');
+            normalView.classList.add('opacity-0', 'scale-90', 'pointer-events-none');
+            normalView.classList.remove('opacity-100', 'scale-100');
+            detailView.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+            detailView.classList.add('opacity-100', 'scale-100');
+          } else {
+            cell.classList.remove('is-focused', 'rounded-lg');
+            cell.classList.add('rounded-md');
+            if (!isToday) {
+              cell.classList.remove('bg-light-surface-container-lowest');
+              cell.classList.add('bg-light-surface-container-low');
+            }
+            normalView.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
+            normalView.classList.add('opacity-100', 'scale-100');
+            detailView.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+            detailView.classList.remove('opacity-100', 'scale-100');
+          }
+        });
+      }
+
+      // Continuous RAF interpolation of Fisheye Lens (0 -> 1 smooth expansion, ~20% larger focus card)
+      function updateFisheyeFrame() {
+        const ease = lensStrength;
+        const colTracks = [];
+        for (let c = 0; c < 7; c++) {
+          const d = c - currentLensCol;
+          const lensW = 0.30 + 7.2 * Math.exp(-(d * d) / 0.58);
+          const weight = 1 + (lensW - 1) * ease;
+          colTracks.push(`${weight.toFixed(3)}fr`);
+        }
+        const rowTracks = [];
+        for (let r = 0; r < 5; r++) {
+          const d = r - currentLensRow;
+          const lensW = 0.30 + 5.8 * Math.exp(-(d * d) / 0.58);
+          const weight = 1 + (lensW - 1) * ease;
+          rowTracks.push(`${weight.toFixed(3)}fr`);
+        }
+        calendarStage.style.gridTemplateColumns = colTracks.join(' ');
+        calendarStage.style.gridTemplateRows = rowTracks.join(' ');
+
+        allCells.forEach(cell => {
+          if (ease < 0.005) {
+            cell.style.transform = '';
+            cell.style.filter = '';
+            cell.style.opacity = '';
+            return;
+          }
+          const c = parseInt(cell.dataset.col, 10);
+          const r = parseInt(cell.dataset.row, 10);
+          const dx = c - currentLensCol;
+          const dy = r - currentLensRow;
+          const dist = Math.hypot(dx, dy);
+
+          if (cell.dataset.day && parseInt(cell.dataset.day, 10) === focusedDay && lensStrength > 0.25) {
+            const z = (14 * ease).toFixed(1);
+            cell.style.transform = `perspective(640px) translateZ(${z}px)`;
+            cell.style.filter = 'blur(0px)';
+            cell.style.opacity = '1';
+          } else {
+            const norm = Math.min(1, dist / 3.4);
+            const rotY = Math.max(-26, Math.min(26, dx * 8.5)) * ease;
+            const rotX = Math.max(-26, Math.min(26, -dy * 8.5)) * ease;
+            const skewX = Math.max(-12, Math.min(12, dx * dy * 2.8)) * ease;
+            const blurPx = ((0.3 + norm * 1.9) * ease).toFixed(2);
+            const opacity = 1 - (1 - Math.max(0.38, 0.9 - norm * 0.48)) * ease;
+
+            cell.style.transform = `perspective(440px) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) skewX(${skewX.toFixed(1)}deg)`;
+            cell.style.filter = `blur(${blurPx}px)`;
+            cell.style.opacity = opacity.toFixed(2);
+          }
+        });
+      }
+
+      // Draw theme-aware, continuously flowing volumetric plasma orb (matches image-0ea61e.png on light surfaces)
+      function drawVolumetricOrb(ctx, w, h, t, flashBoost) {
+        const cx = w / 2;
+        const cy = h / 2;
+        const R = 33 + flashBoost * 3.5;
+
+        // Detect app theme polarity (light vs dark)
+        const bodyBg = getComputedStyle(document.body).backgroundColor.match(/\d+/g);
+        const bgLum = bodyBg ? (Number(bodyBg[0]) * 0.299 + Number(bodyBg[1]) * 0.587 + Number(bodyBg[2]) * 0.114) : 247;
+        const isDark = document.documentElement.classList.contains('dark') || bgLum < 128;
+
+        const [r1, g1, b1] = activeOrbPalette.rgb1;
+        const [r2, g2, b2] = activeOrbPalette.rgb2;
+        const [r3, g3, b3] = activeOrbPalette.rgb3;
+        const [ri, gi, bi] = activeOrbPalette.rgbIce;
+
+        ctx.save();
+
+        if (!isDark) {
+          // LIGHT MODE: Translucent, feathered 3-hue plasma driven by activeOrbPalette (no black base, no hard outline)
+          // 1. Wide soft ambient halo
+          const outerAura = ctx.createRadialGradient(cx, cy, R * 0.35, cx, cy, R + 18);
+          outerAura.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, ${0.26 + flashBoost * 0.22})`);
+          outerAura.addColorStop(0.55, `rgba(${r3}, ${g3}, ${b3}, ${0.14 + flashBoost * 0.14})`);
+          outerAura.addColorStop(1, `rgba(${r1}, ${g1}, ${b1}, 0)`);
+          ctx.fillStyle = outerAura;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R + 18, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 2. Feathered flowing plasma lobes
+          ctx.filter = 'blur(5px)';
+
+          const a1 = t * 0.85;
+          const a2 = t * 0.65 + 2.1;
+          const a3 = t * 0.95 + 4.2;
+
+          // Base soft primary sphere wash
+          const baseWash = ctx.createRadialGradient(
+            cx - R * 0.15 + Math.cos(a1) * 3,
+            cy + R * 0.12 + Math.sin(a1) * 3,
+            2,
+            cx,
+            cy,
+            R * 0.98
+          );
+          baseWash.addColorStop(0, `rgba(${ri}, ${gi}, ${bi}, ${0.88 + flashBoost * 0.1})`);
+          baseWash.addColorStop(0.55, `rgba(${r1}, ${g1}, ${b1}, ${0.65 + flashBoost * 0.15})`);
+          baseWash.addColorStop(0.88, `rgba(${r2}, ${g2}, ${b2}, 0.32)`);
+          baseWash.addColorStop(1, `rgba(${r2}, ${g2}, ${b2}, 0)`);
+          ctx.fillStyle = baseWash;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Flowing tertiary upper-right crest (orbits gently)
+          const vx = cx + R * 0.28 + Math.cos(a2) * 4.5;
+          const vy = cy - R * 0.34 + Math.sin(a2) * 4.0;
+          const violetLobe = ctx.createRadialGradient(vx, vy, 1, vx, vy, R * 0.68);
+          violetLobe.addColorStop(0, `rgba(${r3}, ${g3}, ${b3}, ${0.80 + flashBoost * 0.18})`);
+          violetLobe.addColorStop(0.42, `rgba(${r2}, ${g2}, ${b2}, ${0.56 + flashBoost * 0.14})`);
+          violetLobe.addColorStop(1, `rgba(${r3}, ${g3}, ${b3}, 0)`);
+          ctx.fillStyle = violetLobe;
+          ctx.beginPath();
+          ctx.arc(vx, vy, R * 0.68, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Flowing secondary S-curve river weaving diagonally across the core
+          const bx1 = cx + R * 0.36 + Math.sin(a1) * 4.5;
+          const by1 = cy - R * 0.16 + Math.cos(a1) * 4.0;
+          const bx2 = cx - R * 0.32 + Math.cos(a3) * 4.5;
+          const by2 = cy + R * 0.36 + Math.sin(a3) * 4.0;
+          const riverGrad = ctx.createLinearGradient(bx1, by1, bx2, by2);
+          riverGrad.addColorStop(0, `rgba(${r3}, ${g3}, ${b3}, 0.72)`);
+          riverGrad.addColorStop(0.5, `rgba(${r2}, ${g2}, ${b2}, 0.82)`);
+          riverGrad.addColorStop(1, `rgba(${r1}, ${g1}, ${b1}, 0.68)`);
+          ctx.strokeStyle = riverGrad;
+          ctx.lineWidth = 15 + flashBoost * 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx + R * 0.34, cy - R * 0.24);
+          ctx.bezierCurveTo(
+            cx + R * 0.05 + Math.sin(t * 1.1) * 5,
+            cy + R * 0.08 + Math.cos(t * 0.9) * 5,
+            cx - R * 0.08 + Math.cos(t * 1.0) * 5,
+            cy + R * 0.22 + Math.sin(t * 1.2) * 5,
+            cx - R * 0.34,
+            cy + R * 0.38
+          );
+          ctx.stroke();
+
+          // Flowing luminous left/lower-left pocket
+          const lx = cx - R * 0.28 + Math.sin(a3) * 4.0;
+          const ly = cy - R * 0.02 + Math.cos(a3) * 4.0;
+          const iceLobe = ctx.createRadialGradient(lx, ly, 1, lx, ly, R * 0.56);
+          iceLobe.addColorStop(0, `rgba(${ri}, ${gi}, ${bi}, 0.95)`);
+          iceLobe.addColorStop(0.5, `rgba(${r1}, ${g1}, ${b1}, 0.74)`);
+          iceLobe.addColorStop(1, `rgba(${r1}, ${g1}, ${b1}, 0)`);
+          ctx.fillStyle = iceLobe;
+          ctx.beginPath();
+          ctx.arc(lx, ly, R * 0.56, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Flowing bottom-right swirl
+          const ax = cx + R * 0.14 + Math.cos(a1 * 1.2) * 4.0;
+          const ay = cy + R * 0.38 + Math.sin(a1 * 1.2) * 3.5;
+          const aquaLobe = ctx.createRadialGradient(ax, ay, 1, ax, ay, R * 0.54);
+          aquaLobe.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, ${0.84 + flashBoost * 0.12})`);
+          aquaLobe.addColorStop(0.6, `rgba(${r2}, ${g2}, ${b2}, 0.42)`);
+          aquaLobe.addColorStop(1, `rgba(${r1}, ${g1}, ${b1}, 0)`);
+          ctx.fillStyle = aquaLobe;
+          ctx.beginPath();
+          ctx.arc(ax, ay, R * 0.54, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.filter = 'none';
+
+          // Subtle internal specular breath when pulsing (2s tap window)
+          if (flashBoost > 0.05) {
+            const pulseGlow = ctx.createRadialGradient(cx, cy, 2, cx, cy, R * 0.7);
+            pulseGlow.addColorStop(0, `rgba(255, 255, 255, ${flashBoost * 0.55})`);
+            pulseGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = pulseGlow;
+            ctx.beginPath();
+            ctx.arc(cx, cy, R * 0.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          // DARK MODE: Deep translucent core with luminous 3-hue ribbons from activeOrbPalette
+          const outerGlow = ctx.createRadialGradient(cx, cy, R * 0.5, cx, cy, R + 16);
+          outerGlow.addColorStop(0, `rgba(${r3}, ${g3}, ${b3}, ${0.38 + flashBoost * 0.25})`);
+          outerGlow.addColorStop(0.6, `rgba(${r1}, ${g1}, ${b1}, ${0.2 + flashBoost * 0.16})`);
+          outerGlow.addColorStop(1, `rgba(${r1}, ${g1}, ${b1}, 0)`);
+          ctx.fillStyle = outerGlow;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R + 16, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.filter = 'blur(4.5px)';
+          ctx.globalCompositeOperation = 'screen';
+
+          const d1x = cx - R * 0.24 + Math.cos(t * 0.9) * 5;
+          const d1y = cy + R * 0.12 + Math.sin(t * 0.9) * 5;
+          const g1d = ctx.createRadialGradient(d1x, d1y, 2, d1x, d1y, R * 0.75);
+          g1d.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, 0.85)`);
+          g1d.addColorStop(1, `rgba(${r2}, ${g2}, ${b2}, 0)`);
+          ctx.fillStyle = g1d;
+          ctx.beginPath();
+          ctx.arc(d1x, d1y, R * 0.75, 0, Math.PI * 2);
+          ctx.fill();
+
+          const d2x = cx + R * 0.24 + Math.sin(t * 0.8) * 5;
+          const d2y = cy - R * 0.24 + Math.cos(t * 0.8) * 5;
+          const g2d = ctx.createRadialGradient(d2x, d2y, 2, d2x, d2y, R * 0.72);
+          g2d.addColorStop(0, `rgba(${r3}, ${g3}, ${b3}, 0.85)`);
+          g2d.addColorStop(1, `rgba(${r2}, ${g2}, ${b2}, 0)`);
+          ctx.fillStyle = g2d;
+          ctx.beginPath();
+          ctx.arc(d2x, d2y, R * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.filter = 'none';
+        }
+
+        ctx.restore();
+      }
+
+      // Main animation loop: orb + energy-burst morph + continuous fisheye lens interpolation
+      let energyTime = 0;
+      let lastLensState = false;
+      function animateEnergy() {
+        energyTime += inTwoSecWindow ? 0.11 : 0.032;
+
+        // Smoothly interpolate morphProgress (0 <-> 1)
+        const morphDiff = morphTarget - morphProgress;
+        if (Math.abs(morphDiff) > 0.004) {
+          morphProgress += morphDiff * 0.16;
+        } else {
+          morphProgress = morphTarget;
+          if (morphTarget === 0 && isTouchpadVisible) {
+            isTouchpadVisible = false;
+            touchpadSheet.classList.add('opacity-0', 'pointer-events-none');
+            touchpadSheet.classList.remove('opacity-100');
+          }
+        }
+
+        // Smoothly interpolate fisheye lensStrength (0 <-> 1) and position (currentLensCol/Row)
+        const sDiff = lensTargetStrength - lensStrength;
+        if (Math.abs(sDiff) > 0.003) {
+          lensStrength += sDiff * 0.16;
+        } else {
+          lensStrength = lensTargetStrength;
+        }
+        currentLensCol += (targetLensCol - currentLensCol) * 0.22;
+        currentLensRow += (targetLensRow - currentLensRow) * 0.22;
+
+        const nowLensActive = lensStrength > 0.35;
+        if (nowLensActive !== lastLensState) {
+          lastLensState = nowLensActive;
+          syncCalendarFocus();
+        }
+        if (lensStrength > 0.003 || Math.abs(sDiff) > 0.003) {
+          updateFisheyeFrame();
+        }
+
+        // 1. Animate Orb when visible
+        if (!isHoldingOrb && morphProgress < 0.25) {
+          const rect = orbCanvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const dpr = window.devicePixelRatio || 1;
+            if (orbCanvas.width !== Math.round(rect.width * dpr)) {
+              orbCanvas.width = Math.round(rect.width * dpr);
+              orbCanvas.height = Math.round(rect.height * dpr);
+            }
+            const ctx = orbCanvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, rect.width, rect.height);
+            const flashBoost = inTwoSecWindow ? (0.5 + 0.5 * Math.sin(energyTime * 2.4)) : 0;
+            drawVolumetricOrb(ctx, rect.width, rect.height, energyTime, flashBoost);
+          }
+        }
+
+        // 2. Animate Energy Burst Morph & Dot Matrix Touchpad
+        if (isTouchpadVisible || morphProgress > 0.005) {
+          drawDotMatrix(morphProgress);
+        }
+
+        requestAnimationFrame(animateEnergy);
+      }
+
+      // Touchpad dot matrix strictly using the same 3-color analogous palette (Cyan 190° -> Blue 225° -> Violet 275°)
+      function drawDotMatrix(progress) {
+        const rect = dotCanvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        if (dotCanvas.width !== Math.round(rect.width * dpr)) {
+          dotCanvas.width = Math.round(rect.width * dpr);
+          dotCanvas.height = Math.round(rect.height * dpr);
+        }
+        const ctx = dotCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        const originX = rect.width * 0.5;
+        const originY = rect.height - 60;
+        const ease = 1 - Math.pow(1 - progress, 3);
+
+        // Expanding energy wave during transition driven by activeOrbPalette
+        if (progress > 0.02 && progress < 0.96) {
+          const [r1, g1, b1] = activeOrbPalette.rgb1;
+          const [r2, g2, b2] = activeOrbPalette.rgb2;
+          const [r3, g3, b3] = activeOrbPalette.rgb3;
+          const waveR = 14 + ease * 195;
+          const waveAlpha = (1 - progress) * 0.62;
+          const waveGrad = ctx.createRadialGradient(originX, originY, Math.max(0, waveR - 22), originX, originY, waveR + 14);
+          waveGrad.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, 0)`);
+          waveGrad.addColorStop(0.55, `rgba(${r2}, ${g2}, ${b2}, ${waveAlpha.toFixed(3)})`);
+          waveGrad.addColorStop(0.82, `rgba(${r3}, ${g3}, ${b3}, ${(waveAlpha * 0.85).toFixed(3)})`);
+          waveGrad.addColorStop(1, `rgba(${r3}, ${g3}, ${b3}, 0)`);
+          ctx.fillStyle = waveGrad;
+          ctx.beginPath();
+          ctx.arc(originX, originY, waveR + 14, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const px = pointerPadX * rect.width;
+        const py = pointerPadY * rect.height;
+
+        const spacing = 18;
+        const cols = Math.floor(rect.width / spacing);
+        const rows = Math.floor(rect.height / spacing);
+        const offsetX = (rect.width - (cols - 1) * spacing) / 2;
+        const offsetY = (rect.height - (rows - 1) * spacing) / 2;
+        const maxRadius = 135;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const targetX = offsetX + c * spacing;
+            const targetY = offsetY + r * spacing;
+
+            const swirlAngle = (1 - ease) * 1.4;
+            const dx0 = targetX - originX;
+            const dy0 = targetY - originY;
+            const cosA = Math.cos(swirlAngle);
+            const sinA = Math.sin(swirlAngle);
+            const x = originX + (dx0 * cosA - dy0 * sinA) * ease;
+            const y = originY + (dx0 * sinA + dy0 * cosA) * ease;
+
+            const dist = Math.hypot(x - px, y - py);
+            const t = Math.max(0, 1 - dist / maxRadius);
+            const easedPointer = t * t;
+
+            // Smoothly oscillate within the active palette's 3-hue span
+            const wave = 0.5 + 0.5 * Math.sin((x / rect.width) * 2.2 - (y / rect.height) * 1.8 + energyTime * 1.2);
+            const hue = (activeOrbPalette.hueStart + wave * activeOrbPalette.hueSpan + 360) % 360;
+
+            const edgeFadeX = Math.sin((c / Math.max(1, cols - 1)) * Math.PI);
+            const edgeFadeY = Math.sin((r / Math.max(1, rows - 1)) * Math.PI);
+            const edgeAlpha = Math.pow(edgeFadeX * edgeFadeY, 0.55);
+
+            const burstBoost = Math.sin(progress * Math.PI) * 0.55;
+            const radius = (1.5 + easedPointer * 5.0 + burstBoost * 1.6) * (0.45 + 0.55 * ease);
+            const alpha = Math.min(1, (0.16 + easedPointer * 0.84 + burstBoost) * edgeAlpha * (0.35 + 0.65 * ease));
+            const lightness = 60 + easedPointer * 20 + burstBoost * 12;
+
+            ctx.fillStyle = `hsla(${hue.toFixed(1)}, 90%, ${lightness.toFixed(1)}%, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      function startTwoSecondWindow() {
+        inTwoSecWindow = true;
+        orbEnergyWrap.classList.remove('is-hidden-orb');
+        orbEnergyWrap.classList.add('is-flashing');
+        if (windowTimeout) clearTimeout(windowTimeout);
+        windowTimeout = setTimeout(() => {
+          if (inTwoSecWindow) endTwoSecondWindow();
+        }, 2000);
+      }
+
+      function endTwoSecondWindow() {
+        inTwoSecWindow = false;
+        lensTargetStrength = 0;
+        if (windowTimeout) clearTimeout(windowTimeout);
+        orbEnergyWrap.classList.remove('is-flashing');
+        syncCalendarFocus();
+      }
+
+      function openTouchpad(e) {
+        if (inTwoSecWindow) {
+          quickEditLink.href = `../day-editor/DayEventEditor.html?day=${focusedDay}`;
+          quickEditLink.click();
+          return;
+        }
+        isHoldingOrb = true;
+        isTouchpadVisible = true;
+        morphTarget = 1;
+        lensTargetStrength = 1;
+        startPointerX = e.clientX;
+        startPointerY = e.clientY;
+        const g = dayToGrid(focusedDay);
+        baseLensCol = g.col;
+        baseLensRow = g.row;
+        targetLensCol = g.col;
+        targetLensRow = g.row;
+        pointerPadX = 0.5;
+        pointerPadY = 0.78;
+
+        orbEnergyWrap.classList.add('is-hidden-orb');
+        touchpadSheet.classList.remove('opacity-0', 'pointer-events-none');
+        touchpadSheet.classList.add('opacity-100');
+        syncCalendarFocus();
+
+        try { glowOrb.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+
+      function moveTouchpad(e) {
+        if (!isHoldingOrb) return;
+        const dx = e.clientX - startPointerX;
+        const dy = e.clientY - startPointerY;
+
+        // Generous deadzone + step threshold so small finger tremors never resize the card while reading
+        const stepX = 52;
+        const stepY = 56;
+        const deadzone = 16;
+
+        const adjDx = Math.abs(dx) < deadzone ? 0 : (dx - Math.sign(dx) * deadzone);
+        const adjDy = Math.abs(dy) < deadzone ? 0 : (dy - Math.sign(dy) * deadzone);
+
+        const rawCol = Math.max(0, Math.min(6, Math.round(baseLensCol + adjDx / stepX)));
+        const rawRow = Math.max(0, Math.min(4, Math.round(baseLensRow + adjDy / stepY)));
+
+        const rect = touchpadSheet.getBoundingClientRect();
+        pointerPadX = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
+        pointerPadY = Math.max(0.05, Math.min(0.95, (e.clientY - rect.top) / rect.height));
+
+        const nextDay = gridToDay(rawCol, rawRow);
+        if (nextDay !== focusedDay) {
+          focusedDay = nextDay;
+          const g = dayToGrid(nextDay);
+          targetLensCol = g.col;
+          targetLensRow = g.row;
+          quickEditLink.href = `../day-editor/DayEventEditor.html?day=${focusedDay}`;
+          syncCalendarFocus();
+        }
+      }
+
+      function releaseTouchpad() {
+        if (!isHoldingOrb) return;
+        isHoldingOrb = false;
+        morphTarget = 0;
+        const g = dayToGrid(focusedDay);
+        targetLensCol = g.col;
+        targetLensRow = g.row;
+        startTwoSecondWindow();
+      }
+
+      glowOrb.addEventListener('pointerdown', openTouchpad);
+      window.addEventListener('pointermove', moveTouchpad);
+      window.addEventListener('pointerup', releaseTouchpad);
+      window.addEventListener('pointercancel', releaseTouchpad);
+
+      syncModeBtn.addEventListener('click', () => {
+        googleSyncEnabled = !googleSyncEnabled;
+        if (googleSyncEnabled) {
+          syncLabel.textContent = 'Google 已同步';
+          syncIcon.textContent = 'sync';
+          syncModeBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change hover:opacity-90';
+        } else {
+          syncLabel.textContent = '本機獨立運作';
+          syncIcon.textContent = 'cloud_off';
+          syncModeBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:opacity-90';
+        }
+        refreshCalendarData();
+      });
+
+      todayBtn.addEventListener('click', () => {
+        focusedDay = 23;
+        targetLensCol = 3;
+        targetLensRow = 3;
+        quickEditLink.href = '../day-editor/DayEventEditor.html?day=23';
+        syncCalendarFocus();
+      });
+
+      const paletteShuffleBtn = document.getElementById('paletteShuffleBtn');
+      const paletteShuffleIcon = document.getElementById('paletteShuffleIcon');
+      let paletteClickCount = 0;
+      if (paletteShuffleBtn) {
+        paletteShuffleBtn.addEventListener('click', () => {
+          paletteClickCount += 1;
+          const nextPalette = paletteClickCount <= PALETTE_PRESETS.length
+            ? PALETTE_PRESETS[(paletteClickCount - 1) % PALETTE_PRESETS.length]
+            : generateHarmoniousPalette();
+          applyColormindPalette(nextPalette, true);
+          if (paletteShuffleIcon) {
+            paletteShuffleIcon.style.transform = `rotate(${paletteClickCount * 180}deg)`;
+          }
+        });
+      }
+
+      buildCalendarGrid();
+      requestAnimationFrame(animateEnergy);
+    })();
+  </script>
+
+
+</body></html>
